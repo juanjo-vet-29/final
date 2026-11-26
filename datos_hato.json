@@ -1,0 +1,143 @@
+{
+  "sistema": "VetRepro Beef AI",
+  "version": "1.0.0",
+  "fechaGeneracion": "2026-11-26T11:30:00.000Z",
+  "totalAnimales": 6,
+  "parametrosMateriaSeca": {
+    "numAnimales": 6,
+    "consumoIndividualKgMS": 10.5,
+    "disponibilidadDiariaKgMS": 70.0,
+    "requerimientoTotalKgMS": 63.0,
+    "balanceKgMS": 7.0,
+    "porcentajeCobertura": 111.1,
+    "interpretacion": "Excedente teórico de 7.0 kg MS/día (111.1% cobertura). Capacidad de forraje suficiente."
+  },
+  "animales": [
+    {
+      "arete": "DEMO-001",
+      "raza": "Brahman Blanco",
+      "edad": 4.5,
+      "condicionCorporal": 3.25,
+      "fechaParto": "2026-09-22",
+      "fechaServicio": null,
+      "numeroServicios": 0,
+      "estadoReproductivo": "Ciclando",
+      "fechaDiagnosticoGestacion": null,
+      "celoPosparto": "Si",
+      "observaciones": "Caso 1: Vaca ciclando con buen tono uterino. Presentó celo evidente a los 55 DPP. Fisiología adecuada.",
+      "isDemo": true,
+      "indicadoresFisiologicosCalculados": {
+        "diasPosparto": 65,
+        "finPVE": "2026-11-21",
+        "diasDesdeServicio": null,
+        "fechaProbableParto": null
+      },
+      "alertaPrevia": "VERDE"
+    },
+    {
+      "arete": "DEMO-002",
+      "raza": "Brangus",
+      "edad": 5.0,
+      "condicionCorporal": 2.25,
+      "fechaParto": "2026-09-07",
+      "fechaServicio": null,
+      "numeroServicios": 0,
+      "estadoReproductivo": "Posparto",
+      "fechaDiagnosticoGestacion": null,
+      "celoPosparto": "No",
+      "observaciones": "Caso 2: Pérdida marcada de masa muscular, pelaje hirsuto. Alta sospecha de balance energético negativo posparto.",
+      "isDemo": true,
+      "indicadoresFisiologicosCalculados": {
+        "diasPosparto": 80,
+        "finPVE": "2026-11-06",
+        "diasDesdeServicio": null,
+        "fechaProbableParto": null
+      },
+      "alertaPrevia": "ROJA"
+    },
+    {
+      "arete": "DEMO-003",
+      "raza": "Angus x Cebú",
+      "edad": 6.0,
+      "condicionCorporal": 2.75,
+      "fechaParto": "2026-08-08",
+      "fechaServicio": null,
+      "numeroServicios": 0,
+      "estadoReproductivo": "Posparto",
+      "fechaDiagnosticoGestacion": null,
+      "celoPosparto": "No",
+      "observaciones": "Caso 3: Más de 110 días posparto sin manifestaciones estrales observadas por los vaqueros.",
+      "isDemo": true,
+      "indicadoresFisiologicosCalculados": {
+        "diasPosparto": 110,
+        "finPVE": "2026-10-07",
+        "diasDesdeServicio": null,
+        "fechaProbableParto": null
+      },
+      "alertaPrevia": "ROJA"
+    },
+    {
+      "arete": "DEMO-004",
+      "raza": "Nelore",
+      "edad": 3.5,
+      "condicionCorporal": 3.0,
+      "fechaParto": "2026-07-09",
+      "fechaServicio": "2026-11-04",
+      "numeroServicios": 3,
+      "estadoReproductivo": "Vacía",
+      "fechaDiagnosticoGestacion": null,
+      "celoPosparto": "Si",
+      "observaciones": "Caso 4: Tres servicios por IATF y monta natural sin éxito. Retorna a celo a intervalos regulares.",
+      "isDemo": true,
+      "indicadoresFisiologicosCalculados": {
+        "diasPosparto": 140,
+        "finPVE": "2026-09-07",
+        "diasDesdeServicio": 22,
+        "fechaProbableParto": "2027-08-14"
+      },
+      "alertaPrevia": "AMARILLA"
+    },
+    {
+      "arete": "DEMO-005",
+      "raza": "Simmental x Cebú",
+      "edad": 4.0,
+      "condicionCorporal": 3.0,
+      "fechaParto": "2026-07-29",
+      "fechaServicio": "2026-10-17",
+      "numeroServicios": 1,
+      "estadoReproductivo": "Inseminada",
+      "fechaDiagnosticoGestacion": null,
+      "celoPosparto": "Si",
+      "observaciones": "Caso 5: Inseminada hace 40 días; ventana de ecografía abierta y pendiente de evaluación.",
+      "isDemo": true,
+      "indicadoresFisiologicosCalculados": {
+        "diasPosparto": 120,
+        "finPVE": "2026-09-27",
+        "diasDesdeServicio": 40,
+        "fechaProbableParto": "2027-07-27"
+      },
+      "alertaPrevia": "AMARILLA"
+    },
+    {
+      "arete": "DEMO-006",
+      "raza": "Brahman Rojo",
+      "edad": 5.5,
+      "condicionCorporal": 3.25,
+      "fechaParto": "2026-06-19",
+      "fechaServicio": "2026-09-12",
+      "numeroServicios": 1,
+      "estadoReproductivo": "Gestante confirmada",
+      "fechaDiagnosticoGestacion": "2026-10-27",
+      "celoPosparto": "Si",
+      "observaciones": "Caso 6: Gestación confirmada por ultrasonografía transrectal (feto viable con latido cardíaco).",
+      "isDemo": true,
+      "indicadoresFisiologicosCalculados": {
+        "diasPosparto": 160,
+        "finPVE": "2026-08-18",
+        "diasDesdeServicio": 75,
+        "fechaProbableParto": "2027-06-22"
+      },
+      "alertaPrevia": "VERDE"
+    }
+  ]
+}

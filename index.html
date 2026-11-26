@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VetRepro Beef AI - Sistema Experto Reproductivo Bovino</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <!-- Bovine / Stethoscope / AI SVG -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+            <path d="M7 9h2v2H7zm8 0h2v2h-2zm-4 4h2v4h-2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="app-title">VetRepro Beef AI</h1>
+          <p class="app-subtitle">Sistema Inteligente de Gestión de Eficiencia y Salud Reproductiva en Ganado de Carne</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-load-demo" class="btn btn-outline" title="Cargar 6 casos zootécnicos de prueba">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          Cargar Datos de Prueba
+        </button>
+        <button id="btn-export-json" class="btn btn-primary" title="Descargar datos_hato.json para procesar con Python">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Exportar Datos para Python
+        </button>
+        <label for="input-report-file" class="btn btn-secondary" title="Cargar resultado_agente.html generado por Python">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Cargar Resultado del Agente
+          <input type="file" id="input-report-file" accept=".html" style="display:none;">
+        </label>
+        <button id="btn-clear-data" class="btn btn-danger-outline" title="Limpiar todos los registros">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          Vaciar Hato
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <!-- PANEL DE ESTADÍSTICAS DEL HATO -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon bg-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Total Animales</span>
+          <span class="stat-value" id="stat-total">0</span>
+        </div>
+      </div>
+      <div class="stat-card" id="card-alert-red" style="cursor: pointer;" title="Filtrar Alertas Rojas">
+        <div class="stat-icon bg-red">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Alerta Roja (Riesgo Alto)</span>
+          <span class="stat-value text-red" id="stat-red">0</span>
+        </div>
+      </div>
+      <div class="stat-card" id="card-alert-yellow" style="cursor: pointer;" title="Filtrar Alertas Amarillas">
+        <div class="stat-icon bg-yellow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Alerta Amarilla (Seguimiento)</span>
+          <span class="stat-value text-yellow" id="stat-yellow">0</span>
+        </div>
+      </div>
+      <div class="stat-card" id="card-alert-green" style="cursor: pointer;" title="Filtrar Estado Normal">
+        <div class="stat-icon bg-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Estado Verde (Normal)</span>
+          <span class="stat-value text-green" id="stat-green">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIGURACIÓN RÁPIDA DE MATERIA SECA -->
+    <section class="card config-card">
+      <div class="config-header">
+        <div class="config-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+          <h3>Módulo Nutricional de Forraje: Parámetros de Materia Seca (MS) del Hato</h3>
+        </div>
+        <span class="badge badge-info">Parámetros Zootécnicos Globales</span>
+      </div>
+      <div class="config-body">
+        <div class="form-group inline-group">
+          <label for="cfg-dry-matter-intake">Consumo Individual Estimado (kg MS/vaca/día):</label>
+          <input type="number" id="cfg-dry-matter-intake" step="0.1" min="1" max="25" value="10.5">
+          <small class="helper-text">Norma zootécnica: 2.2% a 2.8% del Peso Vivo (PV) en MS.</small>
+        </div>
+        <div class="form-group inline-group">
+          <label for="cfg-dry-matter-available">Disponibilidad Neta Diaria de MS en Potreros (kg MS/día):</label>
+          <input type="number" id="cfg-dry-matter-available" step="10" min="0" value="70.0">
+          <small class="helper-text">Aforo neta descontando pérdidas de pisoteo/rechazo.</small>
+        </div>
+        <div class="config-summary" id="nutritional-quick-summary">
+          <!-- Se actualiza por JS -->
+          <span>Requerimiento total: <strong id="nutri-req">0</strong> kg MS/día | Balance: <strong id="nutri-bal">0</strong> kg MS/día (<span id="nutri-cov">0%</span>)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENEDOR DE LAS TRES HERRAMIENTAS -->
+    <div class="tools-container">
+      
+      <!-- HERRAMIENTA 1: REGISTRO Y TRAZABILIDAD REPRODUCTIVA -->
+      <section class="card tool-card" id="tool-registration">
+        <div class="card-header">
+          <div class="title-with-badge">
+            <span class="tool-badge">Herramienta 1</span>
+            <h2>Registro y Trazabilidad Reproductiva</h2>
+          </div>
+          <button type="button" id="btn-toggle-form" class="btn btn-sm btn-outline">Ocultar/Mostrar Formulario</button>
+        </div>
+        
+        <form id="animal-form" class="animal-form">
+          <input type="hidden" id="form-edit-index" value="-1">
+          
+          <div class="form-grid">
+            <!-- 1. Arete -->
+            <div class="form-group">
+              <label for="field-arete">Arete / Identificación <span class="req">*</span></label>
+              <input type="text" id="field-arete" required placeholder="Ej: V-101" maxlength="20">
+            </div>
+
+            <!-- 2. Raza -->
+            <div class="form-group">
+              <label for="field-raza">Raza / Composición Racial <span class="req">*</span></label>
+              <input type="text" id="field-raza" required placeholder="Ej: Brahman, Angus x Cebú" list="raza-suggestions">
+              <datalist id="raza-suggestions">
+                <option value="Brahman Blanco">
+                <option value="Brahman Rojo">
+                <option value="Brangus">
+                <option value="Nelore">
+                <option value="Angus">
+                <option value="Simmental x Cebú">
+                <option value="Guzerá">
+                <option value="Bon / Criollo">
+              </datalist>
+            </div>
+
+            <!-- 3. Edad -->
+            <div class="form-group">
+              <label for="field-edad">Edad (Años) <span class="req">*</span></label>
+              <input type="number" id="field-edad" required min="1" max="25" step="0.5" value="4.0">
+            </div>
+
+            <!-- 4. Condición Corporal -->
+            <div class="form-group">
+              <label for="field-cc">Condición Corporal (Escala 1.0 - 5.0) <span class="req">*</span></label>
+              <div class="input-with-hint">
+                <input type="number" id="field-cc" required min="1.0" max="5.0" step="0.25" value="3.0">
+                <span id="cc-indicator" class="badge badge-normal">3.00 (Óptima)</span>
+              </div>
+              <small class="helper-text">Crítica: &lt; 2.5 (Alerta Roja). Escala zootécnica de 1 a 5.</small>
+            </div>
+
+            <!-- 5. Fecha Último Parto -->
+            <div class="form-group">
+              <label for="field-fecha-parto">Fecha Último Parto</label>
+              <input type="date" id="field-fecha-parto">
+              <small class="helper-text">Base para Días Posparto (DPP) y Periodo Voluntario de Espera.</small>
+            </div>
+
+            <!-- 6. Fecha Último Servicio -->
+            <div class="form-group">
+              <label for="field-fecha-servicio">Fecha Último Servicio / IA</label>
+              <input type="date" id="field-fecha-servicio">
+              <small class="helper-text">Inseminación artificial o monta natural controlada.</small>
+            </div>
+
+            <!-- 7. Número de Servicios -->
+            <div class="form-group">
+              <label for="field-servicios">Número de Servicios Realizados</label>
+              <input type="number" id="field-servicios" min="0" max="15" value="0">
+              <small class="helper-text">≥ 3 servicios sin concepción: Repetidora (Alerta).</small>
+            </div>
+
+            <!-- 8. Estado Reproductivo -->
+            <div class="form-group">
+              <label for="field-estado">Estado Reproductivo <span class="req">*</span></label>
+              <select id="field-estado" required>
+                <option value="Posparto">Posparto</option>
+                <option value="Ciclando">Ciclando</option>
+                <option value="Inseminada">Inseminada</option>
+                <option value="Gestante confirmada">Gestante confirmada</option>
+                <option value="Vacía">Vacía</option>
+                <option value="Descartada">Descartada</option>
+              </select>
+            </div>
+
+            <!-- 9. Fecha Confirmación Gestación -->
+            <div class="form-group">
+              <label for="field-fecha-gestacion">Fecha Diagnóstico Gestación</label>
+              <input type="date" id="field-fecha-gestacion">
+              <small class="helper-text">Confirmación clínica por ecografía o palpación.</small>
+            </div>
+
+            <!-- 10. Observación de Celo Posparto -->
+            <div class="form-group">
+              <label for="field-celo-posparto">¿Celo Observado Posparto? <span class="req">*</span></label>
+              <select id="field-celo-posparto" required>
+                <option value="No">No observado / Sin registro</option>
+                <option value="Si">Sí observado y registrado</option>
+              </select>
+              <small class="helper-text">>90 DPP sin celo = Sospecha de anestro.</small>
+            </div>
+
+            <!-- 11. Observaciones Clínicas -->
+            <div class="form-group full-width">
+              <label for="field-observaciones">Observaciones Clínicas y Reproductivas</label>
+              <textarea id="field-observaciones" rows="2" placeholder="Ej: Descargas vulvares, endometritis previa, retención de placenta, tono uterino, quistes, etc."></textarea>
+            </div>
+          </div>
+
+          <!-- CÁLCULOS FISIOLÓGICOS DINÁMICOS PRELIMINARES -->
+          <div class="preview-calculations">
+            <h4>Cálculos Fisiológicos Orientativos (En Tiempo Real):</h4>
+            <div class="calc-badges-grid">
+              <div class="calc-box">
+                <span class="calc-label">Días Posparto (DPP):</span>
+                <span class="calc-val" id="calc-dpp">N/A</span>
+              </div>
+              <div class="calc-box">
+                <span class="calc-label">Fin PVE (60 días):</span>
+                <span class="calc-val" id="calc-pve">N/A</span>
+              </div>
+              <div class="calc-box">
+                <span class="calc-label">Días desde Servicio:</span>
+                <span class="calc-val" id="calc-dias-servicio">N/A</span>
+              </div>
+              <div class="calc-box">
+                <span class="calc-label">Ventana Ecografía (30-45d):</span>
+                <span class="calc-val" id="calc-ventana-eco">N/A</span>
+              </div>
+              <div class="calc-box">
+                <span class="calc-label">FPP Estimada (283d):</span>
+                <span class="calc-val" id="calc-fpp">N/A</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-save-animal" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+              <span id="btn-save-text">Guardar Animal</span>
+            </button>
+            <button type="button" id="btn-cancel-edit" class="btn btn-outline" style="display:none;">Cancelar Edición</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- HERRAMIENTA 2: MONITOR DE EFICIENCIA Y ALERTAS -->
+      <section class="card tool-card" id="tool-monitor">
+        <div class="card-header">
+          <div class="title-with-badge">
+            <span class="tool-badge">Herramienta 2</span>
+            <h2>Monitor de Eficiencia y Tablero de Alertas</h2>
+          </div>
+          <div class="table-controls">
+            <input type="text" id="filter-search" placeholder="🔍 Buscar por arete..." class="input-sm">
+            <select id="filter-estado" class="input-sm">
+              <option value="todos">Todos los Estados</option>
+              <option value="Posparto">Posparto</option>
+              <option value="Ciclando">Ciclando</option>
+              <option value="Inseminada">Inseminada</option>
+              <option value="Gestante confirmada">Gestante confirmada</option>
+              <option value="Vacía">Vacía</option>
+              <option value="Descartada">Descartada</option>
+            </select>
+            <select id="filter-alerta" class="input-sm">
+              <option value="todas">Todas las Alertas</option>
+              <option value="ROJA">Alerta Roja (Riesgo Alto)</option>
+              <option value="AMARILLA">Alerta Amarilla (Seguimiento)</option>
+              <option value="VERDE">Estado Verde (Normal)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table" id="table-animals">
+            <thead>
+              <tr>
+                <th>Nivel</th>
+                <th>Arete</th>
+                <th>Raza / Edad</th>
+                <th>CC</th>
+                <th>DPP</th>
+                <th>Servicios</th>
+                <th>Estado</th>
+                <th>Último Servicio</th>
+                <th>FPP Estimada</th>
+                <th>Motivo de Alerta</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-animals">
+              <tr>
+                <td colspan="11" class="text-center empty-state">No hay animales registrados en el hato. Haga clic en "Cargar Datos de Prueba" o ingrese uno nuevo arriba.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- HERRAMIENTA 3: ASISTENTE CLÍNICO DE DIAGNÓSTICO DIFERENCIAL -->
+      <section class="card tool-card" id="tool-assistant">
+        <div class="card-header">
+          <div class="title-with-badge">
+            <span class="tool-badge">Herramienta 3</span>
+            <h2>Asistente Clínico de Diagnóstico Diferencial Experto</h2>
+          </div>
+          <span class="badge badge-warning">Basado en Fisiología Bovina</span>
+        </div>
+
+        <div id="assistant-placeholder" class="assistant-empty">
+          <div class="empty-icon">🩺</div>
+          <h3>Seleccione un animal en el Monitor de Eficiencia</h3>
+          <p>Haga clic en el botón <strong>"Analizar"</strong> o en la fila de cualquier animal con alerta para desplegar el diagnóstico diferencial zootécnico, la justificación fisiológica y la matriz de pruebas complementarias sugeridas.</p>
+        </div>
+
+        <div id="assistant-content" class="assistant-content" style="display: none;">
+          <!-- Cabecera del Paciente -->
+          <div class="patient-header">
+            <div class="patient-title">
+              <h3 id="asst-arete">V-102</h3>
+              <span id="asst-badge-alerta" class="badge badge-danger">ALERTA ROJA</span>
+              <span id="asst-raza" class="badge badge-outline">Brahman Blanco - 4 años</span>
+            </div>
+            <button id="btn-close-assistant" class="btn btn-sm btn-outline">Cerrar Análisis</button>
+          </div>
+
+          <!-- Matriz de Parámetros Clave -->
+          <div class="patient-metrics-grid">
+            <div class="metric-box">
+              <span class="m-label">Estado Reproductivo:</span>
+              <strong class="m-value" id="asst-estado">Posparto</strong>
+            </div>
+            <div class="metric-box">
+              <span class="m-label">Condición Corporal:</span>
+              <strong class="m-value" id="asst-cc">2.25</strong>
+            </div>
+            <div class="metric-box">
+              <span class="m-label">Días Posparto (DPP):</span>
+              <strong class="m-value" id="asst-dpp">80 días</strong>
+            </div>
+            <div class="metric-box">
+              <span class="m-label">Servicios Acumulados:</span>
+              <strong class="m-value" id="asst-servicios">0</strong>
+            </div>
+            <div class="metric-box">
+              <span class="m-label">Celo Posparto:</span>
+              <strong class="m-value" id="asst-celo">No registrado</strong>
+            </div>
+          </div>
+
+          <!-- Hallazgos Registrados -->
+          <div class="clinical-section">
+            <h4 class="sec-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              Hallazgos Clínicos y Reproductivos Detectados
+            </h4>
+            <div id="asst-hallazgos" class="findings-list">
+              <!-- Inyectado por JS -->
+            </div>
+          </div>
+
+          <!-- Interpretación Fisiológica -->
+          <div class="clinical-section">
+            <h4 class="sec-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+              Interpretación Fisiológica y Zootécnica
+            </h4>
+            <div id="asst-interpretacion" class="clinical-box interpretation-box">
+              <!-- Inyectado por JS -->
+            </div>
+          </div>
+
+          <!-- Diagnóstico Diferencial Orientativo -->
+          <div class="clinical-section">
+            <h4 class="sec-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+              Diagnóstico Diferencial Orientativo (Sospechas Clínicas)
+            </h4>
+            <ul id="asst-diferenciales" class="diff-list">
+              <!-- Inyectado por JS -->
+            </ul>
+          </div>
+
+          <!-- Matriz de Pruebas Complementarias Sugeridas -->
+          <div class="clinical-section">
+            <h4 class="sec-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+              Matriz de Pruebas Complementarias y Justificación Veterinaria
+            </h4>
+            <div class="tests-table-wrapper">
+              <table class="tests-table">
+                <thead>
+                  <tr>
+                    <th>Examen / Prueba</th>
+                    <th>Prioridad</th>
+                    <th>Justificación Fisiológica</th>
+                  </tr>
+                </thead>
+                <tbody id="asst-pruebas-tbody">
+                  <!-- Inyectado por JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recomendaciones de Manejo y Advertencia Sanitaria -->
+          <div class="clinical-section">
+            <h4 class="sec-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><polyline points="16 11 18 13 22 9"></polyline></svg>
+              Recomendaciones de Manejo y Seguimiento
+            </h4>
+            <div id="asst-recomendaciones" class="recommendations-box">
+              <!-- Inyectado por JS -->
+            </div>
+
+            <div class="alert-disclaimer">
+              <strong>⚠️ ADVERTENCIA VETERINARIA OFICIAL:</strong> Este módulo es una herramienta de soporte analítico basada en reglas de inferencia zootécnica y modelos fisiológicos orientativos. No sustituye la inspección clínica directa, el examen transrectal por un Médico Veterinario colegiado, ni los diagnósticos serológicos de laboratorio oficiales.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISUALIZADOR DEL REPORTE DEL AGENTE PYTHON (resultado_agente.html) -->
+      <section class="card tool-card" id="tool-agent-report" style="display:none;">
+        <div class="card-header">
+          <div class="title-with-badge">
+            <span class="tool-badge" style="background: #0284c7;">Python AI Agent</span>
+            <h2>Informe de Inferencia del Agente Experto (resultado_agente.html)</h2>
+          </div>
+          <div class="report-actions">
+            <span id="report-timestamp" class="badge badge-info">Cargado dinámicamente</span>
+            <button id="btn-close-report" class="btn btn-sm btn-outline">Ocultar Reporte</button>
+          </div>
+        </div>
+        <div class="report-frame-container">
+          <iframe id="agent-report-frame" title="Reporte del Agente Python"></iframe>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p><strong>VetRepro Beef AI</strong> &copy; 2026 - Proyecto de Inteligencia Artificial en Medicina Veterinaria y Zootecnia.</p>
+    <p>Desarrollado con arquitectura simbólica de sistemas expertos (Vanilla JS + Python 3 Rule Engine).</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
